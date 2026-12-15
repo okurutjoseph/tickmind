@@ -81,6 +81,7 @@ The CLI only touches the database schema. Your `.env` values and the first-admin
 | Password | Nothing extra. The current password is re-checked before it is changed. |
 | Push notifications | Browser permission only. This turns on notifications and sends a test alert from `public/sw.js`. Pushing real signals from the server (Web Push + VAPID keys) is not built yet. |
 | Help & support (AI chat) | Deploy the edge function: `pnpm dlx supabase secrets set ANTHROPIC_API_KEY=sk-ant-...` then `pnpm dlx supabase functions deploy support-chat`. Only signed-in users can call it. |
+| Refer & Earn (`/refer`) | The third migration, `20261215000200_referrals.sql`. Set `NEXT_PUBLIC_SITE_URL` so links show your real domain. Earnings rows must be inserted by your payments webhook (20% of each payment a referred user makes) into `referral_earnings`; until then every balance is $0. |
 | Talk to a human | Set `NEXT_PUBLIC_SUPPORT_EMAIL` in `.env` (opens the user's email app). |
 
 ## Roles and plans

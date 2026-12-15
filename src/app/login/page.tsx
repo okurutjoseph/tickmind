@@ -4,6 +4,7 @@ import { useEffect, useState, type FormEvent } from "react";
 import { AppShell } from "@/components/AppShell";
 import { getSupabase } from "@/lib/supabase";
 import { countries, flag, guessCountry } from "@/data/countries";
+import { clearRef, readRef } from "@/lib/referral";
 
 type Mode = "login" | "signup";
 
@@ -17,7 +18,9 @@ export default function LoginPage() {
   const [country, setCountry] = useState("US");
   const [phone, setPhone] = useState("");
 
-  useEffect(() => setCountry(guessCountry()), []);
+  useEffect(() => {
+    setCountry(guessCountry());
+  }, []);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
@@ -45,9 +48,15 @@ export default function LoginPage() {
         const { data, error } = await auth.signUp({
           email,
           password,
-          options: { data: digits ? { phone: `${dial}${digits}`, phone_country: country } : {} },
+          options: {
+            data: {
+              ...(digits ? { phone: `${dial}${digits}`, phone_country: country } : {}),
+              ...(readRef() ? { ref: readRef() } : {}),
+            },
+          },
         });
         if (error) throw error;
+        clearRef();
         if (!data.session) setNotice("Check your email to confirm your account, then log in.");
       }
     } catch (err) {

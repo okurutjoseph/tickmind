@@ -62,7 +62,9 @@ export function SettingsList({
 }) {
   const [dark, setDark] = useState(false);
 
-  useEffect(() => setDark(document.documentElement.classList.contains("dark")), []);
+  useEffect(() => {
+    setDark(document.documentElement.classList.contains("dark"));
+  }, []);
 
   function toggleTheme() {
     const next = !dark;

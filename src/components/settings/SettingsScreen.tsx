@@ -33,12 +33,28 @@ export function SettingsScreen() {
       if (!("Notification" in window) || !("serviceWorker" in navigator)) {
         return showToast({ title: "Not supported", body: "This browser can't show notifications." });
       }
+      if (Notification.permission === "denied") {
+        // The browser remembers a past "Block" and won't show a prompt again.
+        return showToast(
+          {
+            title: "Notifications are blocked for this site",
+            body: "Click the lock icon in the address bar, set Notifications to Allow, then reload and try again.",
+          },
+          7000
+        );
+      }
       const permission = await Notification.requestPermission();
+      if (permission === "default") {
+        return showToast({ title: "No answer given", body: "The permission prompt was dismissed. Tap again and choose Allow." });
+      }
       if (permission !== "granted") {
-        return showToast({
-          title: "Notifications blocked",
-          body: "Allow notifications for this site in your browser settings, then try again.",
-        });
+        return showToast(
+          {
+            title: "Notifications blocked",
+            body: "Click the lock icon in the address bar, set Notifications to Allow, then reload.",
+          },
+          7000
+        );
       }
       await navigator.serviceWorker.register("/sw.js");
       const reg = await navigator.serviceWorker.ready;

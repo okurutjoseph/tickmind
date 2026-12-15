@@ -16,6 +16,8 @@ export function AuthGate({ children }: { children: ReactNode }) {
   const router = useRouter();
   const [status, setStatus] = useState<Status>("loading");
   const onLogin = pathname?.startsWith("/login") ?? false;
+  // Pages a signed-out visitor may see ("/start" saves a referral code, then forwards to /login).
+  const isPublic = onLogin || (pathname?.startsWith("/start") ?? false);
 
   useEffect(() => {
     let supabase;
@@ -33,12 +35,12 @@ export function AuthGate({ children }: { children: ReactNode }) {
   }, []);
 
   useEffect(() => {
-    if (status === "out" && !onLogin) router.replace("/login");
+    if (status === "out" && !isPublic) router.replace("/login");
     if (status === "in" && onLogin) router.replace("/");
-  }, [status, onLogin, router]);
+  }, [status, onLogin, isPublic, router]);
 
   if (status === "loading") return null;
-  if (status === "out" && !onLogin) return null;
+  if (status === "out" && !isPublic) return null;
   if (status === "in" && onLogin) return null;
   return <>{children}</>;
 }

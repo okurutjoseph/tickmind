@@ -17,7 +17,7 @@ export default function NewsPage() {
             <button
               type="button"
               aria-label="Refresh"
-              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-border bg-white/40 text-gold"
+              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-border bg-card/40 text-gold"
             >
               <Newspaper className="h-4 w-4" />
             </button>

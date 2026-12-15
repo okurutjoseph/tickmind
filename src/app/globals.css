@@ -46,6 +46,28 @@
   --font-geist-mono: "Geist Mono", "Geist Mono Fallback", monospace;
 }
 
+.dark {
+  --background: #0a0a0f;
+  --foreground: #f4f3fb;
+  --card: #14121f;
+  --card-foreground: #f4f3fb;
+  --popover: #14121f;
+  --popover-foreground: #f4f3fb;
+  --secondary: #241d3d;
+  --secondary-foreground: #c4b5fd;
+  --muted: #1a1727;
+  --muted-foreground: #9d99b8;
+  --accent: #0c2233;
+  --accent-foreground: #7dd3fc;
+  --border: #a78bfa26;
+  --input: #a78bfa33;
+  --gold: #8b5cf6;
+  --gold-bright: #a78bfa;
+  --gold-deep: #c4b5fd;
+  --shadow-card: 0 1px 2px #00000040, 0 4px 12px -7px #00000080;
+  color-scheme: dark;
+}
+
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -107,4 +129,15 @@ body {
 
 .shadow-glow {
   box-shadow: var(--shadow-glow);
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }

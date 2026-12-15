@@ -50,7 +50,7 @@ export function NewsTabs() {
             onClick={() => setActive(tab.id)}
             className={`flex-1 rounded-[10.88px] py-2 text-[13px] font-medium transition-colors ${
               active === tab.id
-                ? "bg-white text-foreground shadow-sm"
+                ? "bg-card text-foreground shadow-sm"
                 : "text-muted-foreground"
             }`}
           >

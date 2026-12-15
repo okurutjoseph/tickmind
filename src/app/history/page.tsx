@@ -22,7 +22,7 @@ export default function HistoryPage() {
             <button
               type="button"
               aria-label="Notifications"
-              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-border bg-white/40 text-gold"
+              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-border bg-card/40 text-gold"
             >
               <img src={BELL_ICON} alt="" className="h-4 w-4" />
             </button>
